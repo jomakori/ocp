@@ -4,6 +4,7 @@
 
 ### Added
 
+- **Model registry:** `claude-haiku-5-5` (1M context, 128k output), and the `haiku` alias now points at it. Requires a Claude Code CLI that knows the model.
 - **Additive under ADR 0012:** `/health.upstream` and `/status.proxy.upstream` expose latest real Claude CLI outcome (#DEV-51), with fields `upstream`, `upstream.outcome`, `upstream.observedAt`, and `upstream.stale` (`proxy.upstream` equivalents on `/status`). Outcomes are `success`, `auth_rejected`, `usage_limited`, `other`, or `unobserved`. Status comes only from actual inference outcomes; no synthetic provider calls or error text/bodies are retained.
 
 
