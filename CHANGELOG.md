@@ -4,6 +4,8 @@
 
 ### Added
 
+- **Model registry:** `claude-fable-5-2` (1M context, 128k output, reasoning on), premium flagship addressable by id only — no alias points at it. Class B.1 — `GET /v1/models` lists one more id, shape unchanged (OpenAI "List models"; ADR 0006). Added to `models.json` (the SPOT, ADR 0003) with values from the vendor docs (https://platform.claude.com/docs/en/models/fable-5-2/overview); Claude Code CLI 2.1.302 does not recognise the id yet (it warns and assumes 200k), and the subscription was verified serving it with `claude -p --model claude-fable-5-2`.
+- **Model registry:** `claude-haiku-5-5` (1M context, 128k output), and the `haiku` alias now points at it. Requires a Claude Code CLI that knows the model.
 - **Additive under ADR 0012:** `/health.upstream` and `/status.proxy.upstream` expose latest real Claude CLI outcome (#DEV-51), with fields `upstream`, `upstream.outcome`, `upstream.observedAt`, and `upstream.stale` (`proxy.upstream` equivalents on `/status`). Outcomes are `success`, `auth_rejected`, `usage_limited`, `other`, or `unobserved`. Status comes only from actual inference outcomes; no synthetic provider calls or error text/bodies are retained.
 
 

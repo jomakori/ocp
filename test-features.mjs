@@ -19966,8 +19966,8 @@ console.log("\nmodels.json SPOT aliases (issue #112):");
 const _spotDir = spotDirname(spotFileURLToPath(import.meta.url));
 const _spotModels = JSON.parse(spotReadFileSync(spotJoin(_spotDir, "models.json"), "utf8"));
 
-test("models.json aliases.haiku === 'claude-haiku-4-5-20251001' (usage-probe SPOT)", () => {
-  assert.equal(_spotModels.aliases.haiku, "claude-haiku-4-5-20251001");
+test("models.json aliases.haiku === 'claude-haiku-5-5' (usage-probe SPOT)", () => {
+  assert.equal(_spotModels.aliases.haiku, "claude-haiku-5-5");
 });
 
 test("models.json aliases.sonnet === 'claude-sonnet-5' (default-request-model SPOT)", () => {
@@ -20044,6 +20044,12 @@ test("models.json: every contextWindow is a positive integer (shape guard; the c
 //      `context:{window:1e6` occurs 6x, over the same six records — the four below plus
 //      claude-fable-5 and claude-mythos-5, which OCP does not expose.
 const _spotRegistryContextWindow = {
+  // claude-fable-5-2 and claude-haiku-5-5 postdate the CLI 2.1.220 registry snapshot above; values
+  // are from models.json (the SPOT, ADR 0003), not extracted from the compiled CLI registry.
+  // fable-5-2 (1M context, 128k output) is documented at
+  // https://platform.claude.com/docs/en/models/fable-5-2/overview; CLI 2.1.302 warns and assumes
+  // 200k for it.
+  "claude-fable-5-2": 1000000, "claude-haiku-5-5": 1000000,
   "claude-opus-5": 1000000, "claude-opus-4-8": 1000000, "claude-opus-4-7": 1000000,
   "claude-opus-4-6": 200000, "claude-sonnet-5": 1000000, "claude-sonnet-4-6": 200000,
   "claude-haiku-4-5-20251001": 200000,      // registry id: claude-haiku-4-5
@@ -20119,6 +20125,10 @@ test("models.json: every aliases value resolves to a real models[].id (referenti
 // -> 633 passed, 0 failed (the wrong-repro trap — renaming without adding the new id anywhere
 // fails the FORWARD check instead and masks this gap entirely; see #222 for both repros).
 const _spotRegistryMaxTokens = {
+  // claude-fable-5-2 and claude-haiku-5-5 postdate the CLI 2.1.220 registry snapshot below; values
+  // are from models.json (ADR 0003), not extracted from the compiled CLI registry. fable-5-2's
+  // vendor docs (https://platform.claude.com/docs/en/models/fable-5-2/overview) give 128k output.
+  "claude-fable-5-2": 128000, "claude-haiku-5-5": 128000,
   "claude-opus-5": 64000, "claude-opus-4-8": 64000, "claude-opus-4-7": 64000, "claude-opus-4-6": 64000,
   "claude-sonnet-5": 64000, "claude-sonnet-4-6": 32000,
   "claude-haiku-4-5-20251001": 32000,       // registry id: claude-haiku-4-5
@@ -21830,6 +21840,8 @@ const _OC_EXPECTED_MODEL_META_TABLE = {
   "claude-opus": { name: "Claude Opus (OCP)", reasoning: true, maxTokens: 64000, contextWindow: 200000 },
   "claude-sonnet": { name: "Claude Sonnet (OCP)", reasoning: true, maxTokens: 32000, contextWindow: 200000 },
   "claude-haiku": { name: "Claude Haiku (OCP)", reasoning: false, maxTokens: 32000, contextWindow: 200000 },
+  "claude-fable-5-2": { name: "Claude Fable (OCP)", reasoning: true, maxTokens: 128000, contextWindow: 1000000 },
+  "claude-haiku-5-5": { name: "Claude Haiku (OCP)", reasoning: true, maxTokens: 128000, contextWindow: 1000000 },
   "claude-opus-5": { name: "Claude Opus (OCP)", reasoning: true, maxTokens: 64000, contextWindow: 1000000 },
   "claude-opus-4-8": { name: "Claude Opus (OCP)", reasoning: true, maxTokens: 64000, contextWindow: 1000000 },
   "claude-opus-4-7": { name: "Claude Opus (OCP)", reasoning: true, maxTokens: 64000, contextWindow: 1000000 },
